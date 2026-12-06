@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ernest Obaje – AI Product Developer</title>
+<meta name="description" content="Ernest Obaje builds fintech, retail SaaS, access-management and hospitality products with AI-assisted development, Supabase and PostgreSQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7fa;--surface:#ffffff;--ink:#121b33;--muted:#55607a;--line:#d9deea;
+  --accent:#2748e0;--accent-ink:#ffffff;--signal:#e29a00;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark) and (min-width:99999px){:root:not([data-theme="light"]){
+  --bg:#0e1424;--surface:#161e34;--ink:#eef1fa;--muted:#9aa5c0;--line:#27324f;
+  --accent:#7d94ff;--accent-ink:#0e1424;--signal:#f2b53a;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1424;--surface:#161e34;--ink:#eef1fa;--muted:#9aa5c0;--line:#27324f;
+  --accent:#7d94ff;--accent-ink:#0e1424;--signal:#f2b53a;color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.5rem}
+.logo{font:800 1.1rem var(--display);text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:1.1rem;font-size:.95rem;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.hero{padding:4.5rem 0 3rem}
+.hero h1{font:800 clamp(3rem,10vw,7rem)/.92 var(--display);letter-spacing:-.03em;margin:0 0 1.5rem}
+.hero .role{font:600 1.15rem var(--display);color:var(--accent);margin:0 0 1rem}
+.hero p.lead{max-width:40rem;font-size:1.2rem;color:var(--muted);margin:0 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.8rem 1.3rem;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(1.8rem,4.5vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 .5rem}
+.sub{color:var(--muted);margin:0 0 2rem;max-width:38rem}
+/* product index */
+.index{border-top:2px solid var(--ink)}
+.prod{border-bottom:1px solid var(--line)}
+.prod>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;align-items:center;padding:1.4rem .25rem}
+.prod>button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.prod .name{font:800 clamp(1.5rem,4vw,2.4rem)/1.1 var(--display);letter-spacing:-.02em}
+.prod .kind{grid-column:1;color:var(--muted);font-size:1rem}
+.chip{grid-row:1/3;grid-column:2;display:flex;align-items:center;gap:.6rem;font-weight:600;font-size:.9rem}
+.status{padding:.25rem .65rem;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap}
+.status.live{border-color:var(--accent);color:var(--accent)}
+.status.dev{border-color:var(--signal);color:var(--signal)}
+.plus{font:500 1.8rem/1 var(--display);transition:transform .2s}
+.prod[data-open="true"] .plus{transform:rotate(45deg)}
+.panel{display:none;padding:0 .25rem 1.8rem}
+.prod[data-open="true"] .panel{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:48rem){.prod[data-open="true"] .panel{grid-template-columns:1.4fr 1fr}}
+.panel p{margin:0 0 1rem;max-width:36rem}
+.panel ul{margin:0;padding-left:1.2rem}
+.panel li{margin-bottom:.55rem}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.2rem;align-self:start}
+.side h3{font:700 .95rem var(--display);margin:0 0 .5rem;color:var(--muted)}
+.side p{margin:0 0 1rem;font-size:.98rem}
+.side p:last-child{margin:0}
+/* capabilities + stack */
+.caps{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.caps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem}
+.stack{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.stack span{padding:.35rem .8rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:.95rem}
+/* timeline */
+.tl{border-left:3px solid var(--accent);padding-left:1.4rem;margin-left:.3rem}
+.tl h3{font:700 1.3rem var(--display);margin:0}
+.tl .meta{color:var(--muted);margin:0 0 1.2rem}
+.job{margin-bottom:1.6rem}
+.job h4{margin:0 0 .4rem;font-size:1.05rem}
+.job ul{margin:0;padding-left:1.2rem}
+.edu{list-style:none;padding:0;margin:0}
+.edu li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1.5rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.edu span{color:var(--muted)}
+.contact a.big{font:800 clamp(1.4rem,5vw,2.4rem) var(--display);word-break:break-all;text-decoration:none}
+.contact ul{list-style:none;padding:0;margin:1.5rem 0 0;display:grid;gap:.4rem}
+footer{padding:2rem 0;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plus{transition:none}}
+@media print{header.top,.cta{display:none}.panel{display:grid!important}}
+:root{--navy:#0a1030;--violet:#7c3aed;--cyan:#06b6d4;--pink:#ec4899;--amber:#f59e0b;--emerald:#10b981;--grad:linear-gradient(120deg,#7c3aed,#06b6d4 55%,#ec4899)}
+body{background:radial-gradient(60rem 30rem at 100% 0,rgba(124,58,237,.07),transparent 60%),radial-gradient(50rem 30rem at 0 40%,rgba(6,182,212,.07),transparent 60%),var(--bg)}
+body::before{background:var(--navy)}
+header.top{background:rgba(10,16,48,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{color:#fff;display:flex;align-items:center;gap:.55rem}
+.logo::before{content:"";width:.9rem;height:.9rem;border-radius:4px;background:var(--grad);transform:rotate(45deg)}
+nav a{color:#b8c1e6}nav a:hover{color:#fff}
+.herobg{position:relative;overflow:hidden;background:radial-gradient(40rem 24rem at 85% 10%,rgba(124,58,237,.55),transparent 65%),radial-gradient(36rem 22rem at 10% 100%,rgba(6,182,212,.40),transparent 65%),radial-gradient(28rem 18rem at 60% 90%,rgba(236,72,153,.30),transparent 65%),var(--navy);color:#fff}
+.herobg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 85%);-webkit-mask-image:linear-gradient(#000,transparent 85%);pointer-events:none}
+.herobg .wrap{position:relative;z-index:1}
+.hero{padding:6rem 0 5.5rem}
+.hero h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+.hero .role{color:#9fb4ff;font-size:1rem;letter-spacing:.01em}
+.hero p.lead{color:#cfd6f2}
+.orbs{display:none}
+.btn{border-radius:999px;padding:.9rem 1.6rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 30px -8px rgba(124,58,237,.7)}
+.btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+section{border-top:0;padding:4.5rem 0}
+#about{padding:3.5rem 0 1rem}
+#about .sub{font-size:1.3rem;line-height:1.6;color:var(--ink);max-width:48rem}
+h2{position:relative;padding-top:1.1rem}
+h2::before{content:"";position:absolute;top:0;left:0;width:3rem;height:5px;border-radius:9px;background:var(--grad)}
+.index{border-top:0;display:grid;gap:1rem}
+.prod{--pc:var(--violet);background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--pc);border-radius:16px;box-shadow:0 12px 32px -18px rgba(18,27,51,.35);overflow:hidden;transition:box-shadow .2s}
+.prod:nth-child(2){--pc:var(--emerald)}.prod:nth-child(3){--pc:var(--amber)}.prod:nth-child(4){--pc:var(--pink)}
+.prod[data-open="true"]{box-shadow:0 22px 50px -20px var(--pc)}
+.prod>button{padding:1.5rem 1.5rem}
+.panel{padding:0 1.5rem 1.8rem}
+.plus{color:var(--pc)}
+.status{background:color-mix(in srgb,var(--pc) 12%,transparent);border-color:transparent;color:var(--pc)}
+.status.live,.status.dev{border-color:transparent;color:var(--pc)}
+.side{border:0;border-top:4px solid var(--pc);background:color-mix(in srgb,var(--pc) 7%,var(--surface))}
+.side a{color:var(--pc);font-weight:600}
+.caps li{position:relative;border:0;box-shadow:0 10px 28px -18px rgba(18,27,51,.4);padding:1.4rem 1.3rem 1.2rem}
+.caps li::before{content:"";position:absolute;top:0;left:1.3rem;right:1.3rem;height:4px;border-radius:0 0 6px 6px;background:var(--c,var(--violet))}
+.caps li:nth-child(5n+2){--c:var(--cyan)}.caps li:nth-child(5n+3){--c:var(--pink)}.caps li:nth-child(5n+4){--c:var(--amber)}.caps li:nth-child(5n+5){--c:var(--emerald)}
+.stack span{border-radius:10px;font-weight:500;border-color:transparent;background:color-mix(in srgb,var(--violet) 10%,var(--surface))}
+.stack span:nth-child(4n+2){background:color-mix(in srgb,var(--cyan) 14%,var(--surface))}.stack span:nth-child(4n+3){background:color-mix(in srgb,var(--pink) 12%,var(--surface))}.stack span:nth-child(4n){background:color-mix(in srgb,var(--amber) 16%,var(--surface))}
+.tl{border-left:0;position:relative;padding-left:1.8rem}
+.tl::before{content:"";position:absolute;left:0;top:.3rem;bottom:0;width:4px;border-radius:9px;background:linear-gradient(var(--violet),var(--cyan),var(--pink))}
+.job{background:var(--surface);border-radius:14px;padding:1.2rem 1.4rem;box-shadow:0 10px 28px -18px rgba(18,27,51,.4)}
+.edu li{background:var(--surface);border:0;border-radius:12px;margin-bottom:.6rem;padding:1rem 1.2rem;box-shadow:0 8px 22px -18px rgba(18,27,51,.5)}
+.edu span{font-weight:600;color:var(--violet)}
+#contact{background:radial-gradient(36rem 20rem at 90% 0,rgba(236,72,153,.35),transparent 65%),radial-gradient(36rem 22rem at 0 100%,rgba(124,58,237,.5),transparent 65%),var(--navy);color:#fff;margin-top:3rem}
+#contact .sub{color:#cfd6f2}
+#contact a.big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#contact ul a{color:#9fe8f5}
+footer{background:var(--navy);color:#9aa5c0;border-top:1px solid rgba(255,255,255,.08)}
+/* lighter theme */
+:root{--bg:#f7f6ff;--ink:#1b2347;--muted:#505b7d;--navy:#ffffff}
+body::before{background:#fff}
+header.top{background:rgba(255,255,255,.88);border-bottom:1px solid #e3e6f5}
+.logo{color:var(--ink)}
+nav a{color:var(--muted)}nav a:hover{color:var(--violet)}
+.herobg{background:radial-gradient(40rem 24rem at 90% 0,rgba(124,58,237,.28),transparent 65%),radial-gradient(36rem 22rem at 0 100%,rgba(6,182,212,.30),transparent 65%),radial-gradient(28rem 18rem at 65% 100%,rgba(236,72,153,.22),transparent 65%),#f4f2ff;color:var(--ink)}
+.herobg::after{background-image:linear-gradient(rgba(60,50,160,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(60,50,160,.07) 1px,transparent 1px)}
+.hero .role{color:#5b34d6;font-weight:700}
+.hero p.lead{color:var(--muted)}
+.btn.primary{box-shadow:0 10px 26px -10px rgba(124,58,237,.6)}
+.btn.ghost{color:var(--violet);border-color:var(--violet)}
+.btn.ghost:hover{background:rgba(124,58,237,.08)}
+#contact{background:radial-gradient(36rem 20rem at 90% 0,rgba(236,72,153,.22),transparent 65%),radial-gradient(36rem 22rem at 0 100%,rgba(124,58,237,.24),transparent 65%),radial-gradient(30rem 18rem at 50% 100%,rgba(6,182,212,.22),transparent 65%),#f4f2ff;color:var(--ink)}
+#contact .sub{color:var(--muted)}
+#contact ul a{color:var(--violet);font-weight:600}
+footer{background:#fff;color:var(--muted);border-top:0}
+/* premium hero */
+.herobg{--mx:70%;--my:30%}
+.herobg::before{content:"";position:absolute;inset:0;background:radial-gradient(22rem circle at var(--mx) var(--my),rgba(124,58,237,.18),transparent 70%);pointer-events:none;z-index:0}
+.hero{padding:7rem 0 6.5rem;min-height:34rem}
+.hero h1{font-size:clamp(3.6rem,13vw,8.5rem);line-height:.88;background-size:220% 100%;animation:shift 9s ease-in-out infinite alternate}
+.pill{display:inline-flex;align-items:center;gap:.6rem;margin:0 0 1.4rem;padding:.4rem .95rem;border-radius:99px;background:rgba(255,255,255,.75);border:1px solid rgba(124,58,237,.25);backdrop-filter:blur(8px);font-weight:600;font-size:.92rem;color:var(--ink)}
+.dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 2s infinite}
+.hero>*:not(.orbs){animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>.pill{animation-delay:.05s}.hero>.role{animation-delay:.15s}.hero>h1{animation:up .9s cubic-bezier(.2,.7,.2,1) .25s both,shift 9s ease-in-out 1.2s infinite alternate}.hero>.lead{animation-delay:.4s}.hero>.cta{animation-delay:.55s}
+.orbs{display:block;position:absolute;inset:-2rem 0;pointer-events:none;z-index:-1}
+.orbs i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+.b1{width:20rem;height:20rem;right:8%;top:5%;background:#a78bfa;animation:drift 14s ease-in-out infinite alternate}
+.b2{width:16rem;height:16rem;right:30%;bottom:0;background:#67e8f9;animation:drift 17s ease-in-out infinite alternate-reverse}
+.b3{width:12rem;height:12rem;right:0;bottom:12%;background:#f9a8d4;animation:drift 12s ease-in-out infinite alternate}
+.float{display:none;position:absolute;width:14.5rem;padding:.9rem 1.1rem;background:rgba(255,255,255,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9);border-left:5px solid var(--pc);border-radius:16px;box-shadow:0 24px 50px -22px rgba(60,40,160,.45);animation:bob 6s ease-in-out infinite alternate}
+.float b{display:block;font:800 1.1rem var(--display)}.float span{color:var(--muted);font-size:.9rem}
+.f1{top:12%;right:26%}.f2{top:30%;right:0;animation-delay:-1.5s}.f3{top:52%;right:22%;animation-delay:-3s}.f4{top:72%;right:2%;animation-delay:-4.5s}
+@media(min-width:62rem){.float{display:block}.hero .lead{max-width:34rem}}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn.primary:hover::after{left:130%}
+/* premium contact */
+#contact{padding:6rem 0 5rem}
+#contact a.big{display:inline-block;margin-bottom:2rem;background-size:220% 100%;animation:shift 8s ease-in-out infinite alternate;font-size:clamp(1.5rem,6vw,3.4rem)}
+.ccards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.cc{position:relative;display:block;padding:1.3rem 1.3rem 1.2rem;border-radius:18px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border:1px solid rgba(124,58,237,.16);color:var(--ink);text-decoration:none;box-shadow:0 16px 36px -24px rgba(60,40,160,.5);overflow:hidden}
+.cc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.cc small{display:block;color:var(--muted);font-weight:600;margin-bottom:.3rem}.cc b{font:700 1.05rem var(--display);word-break:break-word}
+a.cc:hover{box-shadow:0 22px 44px -20px var(--c)}
+/* premium footer */
+.foot{position:relative;padding:3.5rem 0 2rem;background:#fff}
+.foot::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad);background-size:200% 100%;animation:shift 8s linear infinite alternate}
+.foot-inner{display:grid;gap:1.8rem;grid-template-columns:1fr;align-items:start}
+.foot .logo{font-size:1.4rem}.foot p{margin:.8rem 0 0;max-width:24rem}
+.foot nav{flex-wrap:wrap;gap:.6rem 1.4rem}.foot nav a{font-weight:500}
+.totop{width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;background:var(--grad);color:#fff;text-decoration:none;font-size:1.3rem;box-shadow:0 12px 26px -10px rgba(124,58,237,.7);transition:transform .2s}
+.totop:hover{transform:translateY(-4px)}
+.foot .copy{grid-column:1/-1;margin:0;padding-top:1.4rem;border-top:1px solid #e3e6f5;font-size:.92rem}
+@media(min-width:48rem){.foot-inner{grid-template-columns:1.3fr 1.5fr auto}}
+/* sitewide motion */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:30;background:var(--grad);transform:scaleX(0);transform-origin:left}
+header.top{transition:box-shadow .3s}header.top.scrolled{box-shadow:0 10px 30px -18px rgba(40,30,120,.5)}
+nav a{position:relative}nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s}nav a:hover::after{transform:scaleX(1)}
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.js [data-r].in{opacity:1;transform:none}
+.js [data-r].done{transition:transform .3s,box-shadow .3s,opacity .3s}
+.prod.done:hover,.caps li.done:hover,.job.done:hover,.edu li.done:hover,.cc.done:hover{transform:translateY(-4px)}
+.stack span.done:hover{transform:translateY(-3px) scale(1.04)}
+h2::before{width:0;transition:width .9s cubic-bezier(.2,.7,.2,1) .2s}h2.in::before{width:3rem}
+.prod[data-open="true"] .panel{animation:open .45s cubic-bezier(.2,.7,.2,1)}
+.prod .plus{transition:transform .3s}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes shift{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes bob{from{transform:translateY(-10px)}to{transform:translateY(12px)}}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-30px,24px) scale(1.15)}}
+@keyframes pulse{70%{box-shadow:0 0 0 .6rem rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@keyframes open{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">Ernest Obaje</a>
+  <nav aria-label="Sections"><a href="#products">Products</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="herobg"><div class="wrap">
+  <div class="hero">
+    <p class="pill"><span class="dot"></span>Open to international remote opportunities</p>
+    <p class="role">AI product developer · Full-stack product builder · Technical product architect</p>
+    <div class="orbs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i>
+      <div class="float f1" style="--pc:#7c3aed"><b>BillVault</b><span>Fintech platform</span></div>
+      <div class="float f2" style="--pc:#10b981"><b>BVBooks</b><span>Retail business control</span></div>
+      <div class="float f3" style="--pc:#f59e0b"><b>GateKonnect</b><span>Access management</span></div>
+      <div class="float f4" style="--pc:#ec4899"><b>Digital Menu</b><span>Hospitality ordering</span></div>
+    </div>
+    <h1>Ernest<br>Obaje</h1>
+    <p class="lead">I build business-focused digital products from concept through implementation and ongoing improvement, across fintech, retail SaaS, access management and hospitality technology.</p>
+    <div class="cta">
+      <a class="btn primary" href="#products">See my products</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</div></div>
+
+<section id="about"><div class="wrap">
+  <h2>Professional profile</h2>
+  <p class="sub">I use AI-assisted development tools, particularly Lovable, with Supabase and PostgreSQL to turn business requirements into working applications, integrate external services, shape database and permission models, and troubleshoot production systems.</p>
+</div></section>
+
+<section id="products"><div class="wrap">
+  <h2>Product portfolio</h2>
+  <p class="sub">Four products, from live platforms to one still in development. Select a product to read more.</p>
+  <div class="index" id="index">
+
+    <div class="prod" data-open="false">
+      <button aria-expanded="false" aria-controls="p1"><span class="name">BillVault</span><span class="kind">Fintech platform</span><span class="chip"><span class="status live">Live</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <div class="panel" id="p1" role="region">
+        <div>
+          <p>An all-in-one fintech application bringing together money transfers, bill payments, virtual USD cards, currency conversion, USDT wallet functionality and flight booking.</p>
+          <ul>
+            <li>Contributed to product direction, feature definition and delivery across a multi-service financial application.</li>
+            <li>Worked on payment-provider integrations, wallet and currency-conversion workflows, and customer-facing transaction experiences.</li>
+            <li>Worked through production issues and provider-rate handling, including the relationship between displayed FX pricing and executed wallet conversions.</li>
+            <li>Supported product positioning, launch planning and go-to-market materials.</li>
+          </ul>
+        </div>
+        <aside class="side"><h3>Technology and methods</h3><p>APIs and third-party financial service integrations.</p><p><a href="https://billvault.app" target="_blank" rel="noopener">Visit billvault.app</a></p></aside>
+      </div>
+    </div>
+
+    <div class="prod" data-open="false">
+      <button aria-expanded="false" aria-controls="p2"><span class="name">BVBooks</span><span class="kind">Retail business control SaaS</span><span class="chip"><span class="status live">Live</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <div class="panel" id="p2" role="region">
+        <div>
+          <p>A business control platform for Nigerian retailers, focused on operational visibility and loss prevention rather than traditional bookkeeping.</p>
+          <ul>
+            <li>Led product development across POS, inventory, stock control, sales performance, suppliers, customers and staff access.</li>
+            <li>Worked on offline-first POS requirements, local data queues, synchronization, stock updates and production recovery.</li>
+            <li>Designed business workflows, role-based access requirements, operational dashboards and multi-branch capabilities.</li>
+            <li>Worked on database migrations, Supabase functions, schema consistency and production troubleshooting.</li>
+          </ul>
+        </div>
+        <aside class="side"><h3>Technology and methods</h3><p>Lovable, Supabase, PostgreSQL, React/TypeScript application stack, Vercel and GitHub.</p><p><a href="https://bvbooks.net" target="_blank" rel="noopener">Visit bvbooks.net</a></p></aside>
+      </div>
+    </div>
+
+    <div class="prod" data-open="false">
+      <button aria-expanded="false" aria-controls="p3"><span class="name">GateKonnect</span><span class="kind">Multi-tenant organisational access management</span><span class="chip"><span class="status dev">In development</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <div class="panel" id="p3" role="region">
+        <div>
+          <p>A multi-tenant access-management system designed to support different organisations and operational environments through configurable access and verification workflows.</p>
+          <ul>
+            <li>Developing estate security and resident access workflows, including access codes, entry and exit records and security operations.</li>
+            <li>Extending the platform to school drop-off and pickup access, including parent, student and authorised-person verification.</li>
+            <li>Working on organisational separation, role-based access, audit trails, multiple gates and administrative oversight.</li>
+            <li>Defining a reusable platform foundation for different organisation types rather than a single-purpose estate application.</li>
+          </ul>
+        </div>
+        <aside class="side"><h3>Technology and methods</h3><p>Lovable, Supabase, PostgreSQL, authentication, RBAC, database functions and application architecture.</p></aside>
+      </div>
+    </div>
+
+    <div class="prod" data-open="false">
+      <button aria-expanded="false" aria-controls="p4"><span class="name">Digital Menu &amp; Ordering System</span><span class="kind">Hospitality technology</span><span class="chip"><span class="status live">Demo</span><span class="plus" aria-hidden="true">+</span></span></button>
+      <div class="panel" id="p4" role="region">
+        <div>
+          <p>A web-based hospitality solution that helps restaurants and food businesses publish digital menus and receive customer orders through a digital experience.</p>
+          <ul>
+            <li>Developed a customer-facing digital menu and ordering experience for restaurants, cafés, hotels, bars, lounges and food vendors.</li>
+            <li>Translated hospitality business needs into a practical digital product and ordering workflow.</li>
+            <li>Prepared the product for commercial presentation and deployment to hospitality businesses.</li>
+          </ul>
+        </div>
+        <aside class="side"><h3>Technology and methods</h3><p>WordPress, responsive UI and digital ordering workflows.</p><p><a href="https://doteedgecreativ.site.je/mymenu" target="_blank" rel="noopener">Open the working demo</a></p></aside>
+      </div>
+    </div>
+
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Core capabilities</h2>
+  <p class="sub">What I bring to a product team.</p>
+  <ul class="caps">
+    <li>AI-assisted application development and rapid product prototyping</li>
+    <li>Lovable-based product development and Supabase backend implementation</li>
+    <li>PostgreSQL data modelling, authentication, row-level security and role-based access requirements</li>
+    <li>API and third-party service integration, payment workflows and application troubleshooting</li>
+    <li>SaaS product requirements, feature definition, workflow design and product delivery</li>
+    <li>POS, inventory, offline-first application requirements and synchronization troubleshooting</li>
+    <li>Product positioning, launch preparation and go-to-market support</li>
+  </ul>
+  <div class="stack" aria-label="Technology and delivery environment">
+    <span>Lovable</span><span>Supabase</span><span>PostgreSQL</span><span>React / TypeScript</span><span>Vercel</span><span>GitHub</span><span>REST APIs</span><span>Payment-provider integrations</span><span>Claude</span><span>ChatGPT</span><span>WordPress</span><span>Power BI</span>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Professional experience</h2>
+  <p class="sub">Most recent first.</p>
+  <div class="tl">
+    <h3>Dot Edge Innovations Ltd</h3>
+    <p class="meta">Lagos, Nigeria · Remote</p>
+    <div class="job">
+      <h4>Power BI Specialist (contract) · Aug 2026 to present</h4>
+      <ul><li>Analyze revenue, cost and margin data and transform it into decision-support dashboards.</li></ul>
+    </div>
+    <div class="job">
+      <h4>AI Full-Stack Developer &amp; Automation Engineer · May 2025 to present</h4>
+      <ul>
+        <li>Build and deploy business applications and digital products using AI-powered development tools and low-code/no-code approaches.</li>
+        <li>Translate business requirements into application features, data models, integrations and operational workflows.</li>
+        <li>Work across product definition, implementation, testing, deployment, troubleshooting and continuous improvement.</li>
+        <li>Use AI-assisted development to accelerate implementation and review application behaviour, generated code and production issues.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education &amp; professional training</h2>
+  <ul class="edu">
+    <li>HND, Electrical &amp; Electronics Engineering, Auchi Polytechnic<span>Nov 2015 – Nov 2017</span></li>
+    <li>ND, Electrical &amp; Electronics Engineering, Auchi Polytechnic<span>Nov 2012 – Nov 2014</span></li>
+    <li>General HSE Competence Certificate, ISPON<span>2015</span></li>
+    <li>MOOC Oil &amp; Gas Achievement Certificate, IFP School<span>2015</span></li>
+    <li>Unique High School, Uromi, WASSCE<span>2008</span></li>
+    <li>Island Primary School, Ifeku, FSLC<span>2002</span></li>
+  </ul>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Let’s build something</h2>
+  <p class="sub">Open to international remote opportunities. References, product walkthroughs and additional technical details are available on request.</p>
+  <a class="big cbig" href="mailto:justenex22@gmail.com">justenex22@gmail.com</a>
+  <div class="ccards">
+    <a class="cc" style="--c:#7c3aed" href="mailto:justenex22@gmail.com"><small>Email</small><b>justenex22@gmail.com</b></a>
+    <a class="cc" style="--c:#06b6d4" href="tel:+2349134423615"><small>Phone</small><b>+234 913 442 3615</b></a>
+    <a class="cc" style="--c:#ec4899" href="https://www.linkedin.com/in/ernest-obaje-208669a3" target="_blank" rel="noopener"><small>LinkedIn</small><b>Ernest Obaje</b></a>
+    <div class="cc" style="--c:#f59e0b"><small>Based in</small><b>Lagos, Nigeria</b></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap foot-inner">
+  <div><a class="logo" href="#top">Ernest Obaje</a><p>AI product developer building fintech, retail SaaS, access management and hospitality products.</p></div>
+  <nav aria-label="Footer"><a href="#products">Products</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  <a class="totop" href="#top" aria-label="Back to top">↑</a>
+  <p class="copy">© <span id="yr">2026</span> Ernest Obaje · Dot Edge Innovations Ltd · Lagos, Nigeria</p>
+</div></footer>
+
+<script>
+(function(){
+  var items=document.querySelectorAll('.prod');
+  items.forEach(function(p){
+    var b=p.querySelector('button');
+    b.addEventListener('click',function(){
+      var open=p.getAttribute('data-open')==='true';
+      p.setAttribute('data-open',open?'false':'true');
+      b.setAttribute('aria-expanded',open?'false':'true');
+    });
+  });
+  if(items[0]){items[0].setAttribute('data-open','true');items[0].querySelector('button').setAttribute('aria-expanded','true');}
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var rm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.documentElement.classList.add('js');
+  var els=document.querySelectorAll('h2,.sub,.prod,.caps li,.stack span,.tl,.job,.edu li,.cbig,.cc,.foot-inner>*');
+  var io=('IntersectionObserver' in window&&!rm)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.add('done')},1100);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+  els.forEach(function(el,i){el.setAttribute('data-r','');el.style.setProperty('--d',((i%5)*80)+'ms');if(io){io.observe(el);}else{el.classList.add('in','done');}});
+  var bar=document.createElement('div');bar.className='progress';document.body.appendChild(bar);
+  var top=document.querySelector('header.top'),hb=document.querySelector('.herobg');
+  function onScroll(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';top.classList.toggle('scrolled',scrollY>8);}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if(!rm&&hb){hb.addEventListener('mousemove',function(e){var r=hb.getBoundingClientRect();hb.style.setProperty('--mx',(e.clientX-r.left)+'px');hb.style.setProperty('--my',(e.clientY-r.top)+'px');});}
+})();
+</script>
+</body>
+</html>
